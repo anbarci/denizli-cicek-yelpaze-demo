@@ -1,4 +1,4 @@
-const { U, AMAC, GUN, WA } = JSON.parse(document.getElementById('veri').textContent);
+const { U, AMAC, GUN, KAT, WA } = JSON.parse(document.getElementById('veri').textContent);
 const tl = n => n.toLocaleString('tr-TR') + ' TL';
 const img = id => `img/urun/${id}.jpg`;
 const ikon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -17,7 +17,7 @@ function ciz(sec) {
     `<button type="button" class="yaprak y${n}" data-sec="${n}" aria-label="${U[x][0]}, ${tl(U[x][1])}"${n === sec ? ' aria-current="true"' : ''}><img src="${img(x)}" alt="${U[x][0]}" width="540" height="720" decoding="async"></button>`).join('')}</div>
     <div class="ray" role="radiogroup" aria-label="Bütçe">${ls.map((x, n) =>
     `<button type="button" role="radio" aria-checked="${n === sec}" data-sec="${n}"><b>${(ton ? ['Sade', 'Orta', 'Büyük'] : ['Uygun', 'Önerilen', 'Gösterişli'])[n]}</b><span>${tl(U[x][1])}</span></button>`).join('')}</div>
-    <h3 class="oneri-ad"><a href="${U[id][2]}">${ad}</a></h3>
+    <h3 class="oneri-ad">${ad}</h3>
     ${cip ? `<p class="cip">${cip}</p>` : ''}
     <button type="button" class="dugme" data-gonder="${id}">${ikon('shopping-bag')}<span>${ton ? 'Çelengi seç' : 'Bunu gönder'}</span></button>
     <a class="wp-sor" href="https://wa.me/${WA}?text=${encodeURIComponent(ad + ' hakkında bilgi almak istiyorum')}" rel="noopener">WhatsApp'tan sor</a>`;
@@ -31,8 +31,7 @@ function sec(n) {
   y.querySelectorAll('.yaprak').forEach(b => b.toggleAttribute('aria-current', +b.dataset.sec === n));
   sonuc.querySelectorAll('.ray [data-sec]').forEach(b => b.setAttribute('aria-checked', +b.dataset.sec === n));
   const id = ls[n];
-  const a = sonuc.querySelector('.oneri-ad a');
-  a.textContent = U[id][0]; a.href = U[id][2];
+  sonuc.querySelector('.oneri-ad').textContent = U[id][0];
   sonuc.querySelector('[data-gonder]').dataset.gonder = id;
   sonuc.querySelector('.wp-sor').href = `https://wa.me/${WA}?text=${encodeURIComponent(U[id][0] + ' hakkında bilgi almak istiyorum')}`;
 }
@@ -61,8 +60,8 @@ sonuc.addEventListener('click', e => {
 });
 
 const raf = $('.raf');
-const kart = (id, n) => `<li class="kart k${n % 5}"><a href="${U[id][2]}" class="kart-foto"><img src="${img(id)}" alt="${U[id][0]}" width="540" height="720" loading="lazy" decoding="async"></a>
-  <h3><a href="${U[id][2]}">${U[id][0]}</a></h3><p>${tl(U[id][1])}</p>
+const kart = (id, n) => `<li class="kart k${n % 5}"><span class="kart-foto"><img src="${img(id)}" alt="${U[id][0]}" width="540" height="720" loading="lazy" decoding="async"></span>
+  <h3>${U[id][0]}</h3><p>${tl(U[id][1])}</p>
   <button type="button" class="kart-ekle" data-gonder="${id}" aria-label="${U[id][0]}: bunu gönder">Bunu gönder</button></li>`;
 $('.gun-ray').addEventListener('click', e => {
   const b = e.target.closest('[data-gun]');
@@ -74,6 +73,13 @@ $('.gun-ray').addEventListener('click', e => {
 // aksan katlama + ürünü taşıyan amaç adları: "gul", "celenk", "sevgili" de bulunur
 const katla = s => s.toLocaleLowerCase('tr').replace(/[çğıöşüâî]/g, c => 'cgiosuai'['çğıöşüâî'.indexOf(c)]);
 const ara_metni = Object.fromEntries(Object.keys(U).map(id => [id, katla([U[id][0], ...Object.values(AMAC).filter(a => a[1].includes(id)).map(a => a[0]), id.includes('cenaze') || id.includes('duvak') ? 'celenk' : ''].join(' '))]));
+document.addEventListener('click', e => {
+  const k = e.target.closest('[data-kat]');
+  if (!k) return;
+  raf.innerHTML = KAT[k.dataset.kat].map(kart).join('');
+  document.querySelectorAll('[data-gun]').forEach(x => x.setAttribute('aria-selected', false));
+});
+
 $('.ara').addEventListener('submit', e => {
   e.preventDefault();
   const q = e.target.q.value.trim();

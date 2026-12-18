@@ -85,8 +85,6 @@ section { position: relative; padding: 56px 16px; }
 .ray [aria-checked="true"] { background: #fff; color: var(--murekkep); box-shadow: 0 2px 0 var(--cizgi), 0 4px 12px rgba(20, 30, 45, .10); }
 .ray [aria-checked="true"] span { color: var(--mercan-koyu); }
 .oneri-ad { margin-top: 12px; font-size: 1.375rem; font-weight: 700; }
-.oneri-ad a { text-decoration: none; }
-.oneri-ad a:hover { text-decoration: underline; }
 .cip { margin: 10px 0 0; padding: 6px 14px; border-radius: 999px; background: #E6EEE7; color: #3c5a40; font-size: .875rem; font-weight: 500; }
 .sonuc .dugme { margin-top: 14px; min-width: 240px; }
 .wp-sor { margin-top: 14px; color: var(--wp-koyu); font-weight: 600; text-underline-offset: 3px; padding: 6px 10px; }
