@@ -36,7 +36,11 @@ section { position: relative; padding: 56px 16px; }
 .ust { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, .97); border-bottom: 1px solid var(--cizgi); }
 .ust-ic { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 6px 8px; padding: 2px 12px 8px; max-width: 1240px; margin: 0 auto; }
 .logo { justify-self: center; }
+.logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--murekkep); }
 .logo img { height: 42px; width: auto; }
+.logo span { font-family: var(--bas); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; line-height: 1; }
+.logo-alt { margin: 0; }
+.logo-alt span { color: #fff; }
 .menu-ac, .ara-ac { width: 48px; height: 48px; display: grid; place-items: center; border: 0; background: none; border-radius: 999px; color: var(--murekkep); }
 .menu-ac svg, .ara-ac svg { width: 26px; height: 26px; }
 .ara-ac { grid-column: 3; grid-row: 1; }
